@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Decolonising Ourselves — Bingo Draw</title>
+  <style>
+    * {box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif;}
+    body {min-height: 100vh; background: #f5efe3; display: flex; justify-content: center; align-items: flex-start; color: #3f3a33; padding: 24px;}
+    .page {width: min(1100px, 100%); background: rgba(255, 252, 246, 0.96); border-radius: 24px; box-shadow: 0 18px 40px rgba(0,0,0,0.08); padding: 24px 28px 32px; display: flex; flex-direction: column; gap: 20px;}
+    h1 {font-size: 1.9rem; font-weight: 700; color: #2c3b32;}
+    .btn {border-radius: 999px; padding: 8px 18px; font-size: 0.85rem; border: 1px solid transparent; cursor: pointer; background: #2f6f4e; color: #fff;}
+    .circle {width: 300px; height: 300px; border-radius: 50%; border: 3px solid #d5c4aa; background: #f7efe1; display: flex; justify-content: center; align-items: center; margin: 20px auto; font-size: 4rem; color: #28523b;}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Decolonising Ourselves — Bingo Draw</h1>
+    <button class="btn" onclick="drawNumber()">Draw Number</button>
+    <div class="circle" id="circle">–</div>
+    <div id="question">Press Draw to start</div>
+    <script>
+      const questions = {
+        1:"What is one new thing you learned about colonisation or cultural safety today?",
+        2:"How did this topic change the way you think about your own culture or background?",
+        3:"Why do you think it’s important for us to talk about decolonisation in healthcare?",
+        4:"What surprised you the most from today’s presentation?",
+        5:"Can you think of a moment when you realised that “one way of doing things” isn’t always right for everyone?",
+        6:"What does respect mean to you when working with people from a different culture?",
+        7:"How can we make sure we are open-minded when learning from Indigenous people?",
+        8:"What does a culturally safe conversation look or sound like to you?",
+        9:"How can an OT show that they value a client’s culture and knowledge?",
+        10:"Why is it important to ask clients what goals they want instead of deciding for them?",
+        11:"How could you work with Elders or Aboriginal Health Workers in your future practice?",
+        12:"What might make a client feel unsafe or uncomfortable in a service, and how could we change that?",
+        13:"What does “sharing power” between professionals and clients mean in your own words?",
+        14:"How can we use listening and yarning to build better trust?",
+        15:"Why is having Aboriginal-led services important for communities?",
+        16:"How does connecting to a country or culture help people feel healthy and strong?",
+        17:"What can organisations do to make sure Indigenous voices are included in decision-making?",
+        18:"How can non-Indigenous and Indigenous people learn from each other?",
+        19:"What does real equality look like in healthcare or education?",
+        20:"What is one small action you can take to help decolonise yourself — at uni, in practice, or in daily life?"
+      };
+      let remaining = Array.from({length:20},(_,i)=>i+1);
+      function drawNumber(){
+        if(remaining.length===0){document.getElementById('circle').textContent='✓';document.getElementById('question').textContent='All questions used!';return;}
+        const index=Math.floor(Math.random()*remaining.length);
+        const num=remaining.splice(index,1)[0];
+        document.getElementById('circle').textContent=num;
+        document.getElementById('question').textContent=questions[num];
+      }
+    </script>
+  </div>
+</body>
+</html>
